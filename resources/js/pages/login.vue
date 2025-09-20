@@ -14,12 +14,13 @@
         <p class="text-green-500 text-2xl">Login</p>
       </div>
 
-      <form>
+      <form @submit.prevent="login">
         <div class="mb-4 relative">
           <input
             type="text"
             id="phone"
             placeholder=" "
+            v-model="phone"
             class="peer w-full border border-green-300 rounded-md px-4 py-2 focus:outline-none focus:border-green-500 focus:ring-2 focus:ring-green-200"
           />
           <label
@@ -35,6 +36,7 @@
             type="password"
             id="password"
             placeholder=" "
+            v-model="password"
             class="peer w-full border border-green-300 rounded-md px-4 py-2 focus:outline-none focus:border-green-500 focus:ring-2 focus:ring-green-200"
           />
           <label
@@ -55,6 +57,23 @@
     </div>
   </div>
 </template>
+
+<script setup>
+import { ref } from 'vue';
+import { post } from '@/utils/api'
+const phone = ref('')
+const password = ref('')
+const login = () => {
+    const data = post('/login', {
+      phone : phone.value,
+      password : password.value
+    });
+    console.log('hello', data);
+}
+
+</script>
+
+
 
 <style scoped>
 @keyframes bubble {
