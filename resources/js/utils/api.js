@@ -26,18 +26,18 @@ api.interceptors.request.use(config => {
 
 
 //401 ဖြစ်ရင် login page ကို ပို့
-// api.interceptors.response.use(
-//   response => response,
-//   error => {
-//     if (error.response && error.response.status === 401) {
-//       localStorage.removeItem('user');
-//       router.push('/login');
-//     }
+api.interceptors.response.use(
+  response => response,
+  error => {
+    if (error.response && error.response.status === 401) {
+      localStorage.removeItem('user');
+      router.push('/login');
+    }
     
 
-//     return Promise.reject(error);
-//   }
-// );
+    return Promise.reject(error);
+  }
+);
 
 export const post = async (endpoint, data = {}) => {
   const response = await api.post(endpoint, data, {

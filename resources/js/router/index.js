@@ -27,18 +27,18 @@ const router = createRouter({
   routes,
 });
 
-// router.beforeEach((to, from, next) => {
-//   const user = localStorage.getItem('user');
+router.beforeEach((to, from, next) => {
+  const user = localStorage.getItem('user');
 
-//   if (to.path == '/login') {
-//     return next();
-//   }
+  if (to.path == '/login') {
+    return next();
+  }
 
-//   if (!user) {
-//     return next('/login');
-//   }
+  if (!user) {
+    return next('/login');
+  }
 
-//   next();
-// });
+  next();
+});
 
 export default router;

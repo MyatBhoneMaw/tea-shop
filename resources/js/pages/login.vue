@@ -63,7 +63,9 @@
         useRouter
     } from 'vue-router';
     import Swal from 'sweetalert2'
-    import { useAuthStore } from '../src/stores/useAuthStore';
+    import {
+        useAuthStore
+    } from '../src/stores/useAuthStore';
     const authstore = useAuthStore();
     const router = useRouter();
     const loading = ref(false);
@@ -75,35 +77,47 @@
         phone: '',
         password: ''
     })
-   const login = async () => {
-    loading.value = true;
-    try {
-        const data = await post('/login', form.value);
-        authstore.setUser(data);
-        Swal.fire({
-            icon: 'success',
-            title: 'Login Successful',
-            showConfirmButton: false,
-            timer: 1500
-        });
-    } catch (error) {
-        if (error.response) {
-            message.value.phone = error.response.data.errors?.phone || '';
-            message.value.password = error.response.data.errors?.password || '';
-            if (error.response.data.message && !error.response.data.errors) {
-                Swal.fire({
-                    title: 'Login Failed',
-                    text: error.response.data.message,
-                    icon: 'warning',
-                    confirmButtonText: 'OK'
-                });
-            }
-        }
-    } finally {
-        loading.value = false;
-    }
-};
+    const login = async () => {
+        loading.value = true;
+        try {
+            const data = await post('/login', form.value);
+            authstore.setUser(data);
+            const Toast = Swal.mixin({
+                toast: true,
+                position: "top-end",
+                showConfirmButton: false,
+                timer: 1800,
+                timerProgressBar: true,
+                background: "#333", // 333 //10B981
+                color: "#fff",
+                didOpen: (toast) => {
+                    toast.onmouseenter = Swal.stopTimer;
+                    toast.onmouseleave = Swal.resumeTimer;
+                }
+            });
 
+            Toast.fire({
+                icon: "success",
+                title: "Login Successfully"
+            });
+            router.push('/');
+        } catch (error) {
+            if (error.response) {
+                message.value.phone = error.response.data.errors?.phone || '';
+                message.value.password = error.response.data.errors?.password || '';
+                if (error.response.data.message && !error.response.data.errors) {
+                    Swal.fire({
+                        title: 'Login Failed',
+                        text: error.response.data.message,
+                        icon: 'warning',
+                        confirmButtonText: 'OK'
+                    });
+                }
+            }
+        } finally {
+            loading.value = false;
+        }
+    };
 </script>
 
 
