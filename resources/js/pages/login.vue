@@ -63,7 +63,8 @@
         useRouter
     } from 'vue-router';
     import Swal from 'sweetalert2'
-
+    import { useAuthStore } from '../src/stores/useAuthStore';
+    const authstore = useAuthStore();
     const router = useRouter();
     const loading = ref(false);
     const form = ref({
@@ -74,30 +75,35 @@
         phone: '',
         password: ''
     })
-    const login = async () => {
-        try {
-
-            const data = await post('/login', form.value);
-            // localStorage.setItem('user', JSON.stringify(data));        
-            router.push('/');
-
-        } catch (error) {
-            if (error.response) {
-                message.value.phone = error.response.data.errors?.phone || '';
-                message.value.password = error.response.data.errors?.password || '';
-                if (error.response.data.message && !error.response.data.errors) {
-                    Swal.fire({
-                        title: 'Login Failed',
-                        text: error.response.data.message,
-                        icon: 'warning',
-                        confirmButtonText: 'OK'
-                    });
-                }
+   const login = async () => {
+    loading.value = true;
+    try {
+        const data = await post('/login', form.value);
+        authstore.setUser(data);
+        Swal.fire({
+            icon: 'success',
+            title: 'Login Successful',
+            showConfirmButton: false,
+            timer: 1500
+        });
+    } catch (error) {
+        if (error.response) {
+            message.value.phone = error.response.data.errors?.phone || '';
+            message.value.password = error.response.data.errors?.password || '';
+            if (error.response.data.message && !error.response.data.errors) {
+                Swal.fire({
+                    title: 'Login Failed',
+                    text: error.response.data.message,
+                    icon: 'warning',
+                    confirmButtonText: 'OK'
+                });
             }
-        } finally {
-            loading.value = false;
         }
-    };
+    } finally {
+        loading.value = false;
+    }
+};
+
 </script>
 
 
