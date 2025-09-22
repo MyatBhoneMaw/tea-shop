@@ -24,26 +24,25 @@
             slug: 'home'
         },
         {
-            name: 'Plan',
-            path: '/plan',
-            slug: 'plan'
-
+            name: 'Table',
+            path: '/table',
+            slug: 'table'
         },
-        {
-            name: 'Create User',
-            path: '/user-create',
-            slug: 'user-create'
-        },
-        {
-            name : 'Employee',
-            path : '/employee',
-            slug : 'employee'
-        },
-        {
-            name: 'Profile',
-            path: '/user-profile',
-            slug: 'user-profile'
-        },
+        // {
+        //     name: 'Create User',
+        //     path: '/user-create',
+        //     slug: 'user-create'
+        // },
+        // {
+        //     name : 'Employee',
+        //     path : '/employee',
+        //     slug : 'employee'
+        // },
+        // {
+        //     name: 'Profile',
+        //     path: '/user-profile',
+        //     slug: 'user-profile'
+        // },
     ])
 
     const active = ref('')

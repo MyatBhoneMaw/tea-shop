@@ -3,6 +3,7 @@ import { createRouter, createWebHistory } from 'vue-router';
 import Home from '@/pages/home.vue';
 import Login from '@/pages/login.vue';
 import PageNotFound from '@/pages/404.vue';
+import Table from '../pages/table.vue'
 
 const routes = [
   {
@@ -14,6 +15,11 @@ const routes = [
     path: '/login',
     name : 'login',
     component : Login
+  },
+  {
+    path: '/table',
+    name : 'Table',
+    component : Table
   },
   { 
     path: '/:pathMatch(.*)*',
