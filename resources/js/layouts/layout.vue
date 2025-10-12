@@ -5,7 +5,7 @@
       <Aside :hide="hide" @toggle="hide = !hide" />
     </div>
 
-    <div class="col-span-10 p-6">
+    <div class="col-span-10">
       <slot />
     </div>
   </div>
@@ -13,7 +13,7 @@
 
 <script setup>
 import { ref } from 'vue'
-import Aside from './Aside.vue'
+import Aside from './aside.vue'
 
 const hide = ref(true) 
 </script>
