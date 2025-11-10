@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Redis;
 use Illuminate\Support\Facades\Route;
 Route::post('/login', [AuthController::class, 'login']);
+Route::get('table', [TableController::class, 'index']);
 Route::post('/table', [TableController::class, 'store']);
 // Route::post('/table',function (Request $request) {
 //     return $request;
