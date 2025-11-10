@@ -42,4 +42,27 @@ class TableController extends Controller
             );
         }
     }
+
+    public function delete($id)
+    {
+        try {
+            $table = Table::find($id);
+            $table->delete();
+            return response()->json(
+                [
+                    'message' => 'Table Delete Successfully',
+                    'status' => 200,
+                ],
+                200,
+            );
+        } catch (\Exception $e) {
+            return response()->json(
+                [
+                    'message' => $e->getMessage(),
+                    'status' => 500,
+                ],
+                500,
+            );
+        }
+    }
 }
